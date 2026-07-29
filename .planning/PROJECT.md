@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A premium, luxury, fully responsive corporate website for SHROOQ Business Management LLC, a premier Dubai-based business management and corporate services consultancy. The platform delivers an award-winning agency-tier aesthetic with a clean, minimal, editorial design system, smooth animations, glassmorphism, and interactive tools that inspire trust and capture high-value leads.
+A premium, luxury, fully responsive corporate website for SHROOQ Business Management LLC, a premier Dubai-based business management and corporate services consultancy. The platform delivers an award-winning agency-tier aesthetic with a clean, minimal, editorial design system, smooth animations, glassmorphism, interactive setup tools, and dynamic micro-interactions that inspire trust and capture high-value leads.
 
 ## Core Value
 
@@ -22,14 +22,18 @@ Deliver an ultra-luxurious, highly engaging digital experience that positions SH
 
 ### Active
 
-- [ ] **Design System & Palette**: Implement a refined visual theme featuring Sage Green (#7FAE9A), Deep Teal (#2F5D62), Warm Ivory (#FAFAF7), Charcoal (#222831), and Rose (#C96B7C) with glassmorphism and modern typography.
-- [ ] **Header Navigation & Hero Section**: Cinematic high-impact hero with brand identity, smooth entry animations, quick consultation CTA, and key metrics.
-- [ ] **Interactive Cost Estimator & Setup Fee Calculator**: Custom step-by-step calculator for estimating Dubai Free Zone vs. Mainland license and setup costs.
-- [ ] **Core Services Suite**: Interactive showcases for Business Setup, Corporate Structuring & Tax, Golden Visa & PRO, Corporate Banking, and Family Office Advisory.
+- [ ] **Design System & Palette**: Implement a refined visual theme featuring Sage Green (#7FAE9A), Deep Teal (#2F5D62), Warm Ivory (#FAFAF7), Charcoal (#222831), and Rose (#C96B7C) with glassmorphism and modern typography (Plus Jakarta Sans / Manrope / Satoshi).
+- [ ] **Interactive Custom Cursor & Micro-interactions**: Custom magnetic cursor that expands over cards, reacts to links/buttons, with hover lifts and soft shadows.
+- [ ] **Premium Brand Loading Screen**: Pre-loader with SHROOQ logo animation, progress indicator, soft sage gradient, and smooth fade transition into the homepage.
+- [ ] **Header Navigation & Hero Section**: Cinematic high-impact hero with brand identity, floating ambient gradients, smooth entry animations, and quick consultation CTA.
+- [ ] **Interactive Dubai Cost Estimator & Setup Fee Calculator**: Custom step-by-step calculator for estimating Dubai Free Zone vs. Mainland license and setup costs.
+- [ ] **Core Service Portfolio Showcase**: Large interactive service cards with background imagery, glass overlays, and smooth expansion on hover.
+- [ ] **Interactive Business Setup Timeline**: Step-by-step animated process timeline (Consultation → Documentation → Licensing → Bank Account → Visa) triggered on scroll.
 - [ ] **Free Zone vs. Mainland Comparison Matrix**: Interactive comparison tool helping business leaders choose the optimal setup jurisdiction.
+- [ ] **Luxury Statistics & Metrics**: Dynamic count-up counter animations, circular progress indicators, and custom icons.
 - [ ] **Instant Consultation Booking Modal**: Seamless modal and form integration for scheduling corporate advisory sessions.
-- [ ] **Client Success & Dubai Stats**: Showcase client success stories, stats, testimonials, and trust badges with smooth scroll animations.
-- [ ] **Contact & Office Location**: Interactive Dubai office location section with direct contact options and live WhatsApp concierge widget.
+- [ ] **Premium Footer & Office Location**: High-impact editorial footer with CTA, Dubai location map, social links, and live WhatsApp concierge widget.
+- [ ] **Luxury Scroll Experience & Motion Tuning**: Lenis smooth scroll, GSAP ScrollTrigger section reveals, image scroll triggers, and parallax background depth.
 
 ### Out of Scope
 
@@ -38,7 +42,7 @@ Deliver an ultra-luxurious, highly engaging digital experience that positions SH
 
 ## Context
 
-- **Tech Stack**: Next.js 14+ (App Router), TypeScript, Tailwind CSS / CSS Modules, Framer Motion, and GSAP.
+- **Tech Stack**: Next.js 14+ (App Router), TypeScript, Tailwind CSS / CSS Modules, Framer Motion, Lenis Scroll, and GSAP.
 - **Design Inspiration**: Luxury agency editorial design, subtle micro-interactions, smooth scroll triggers, and high-resolution Dubai business imagery.
 
 ## Constraints
@@ -53,6 +57,7 @@ Deliver an ultra-luxurious, highly engaging digital experience that positions SH
 |----------|-----------|---------|
 | Next.js App Router + TypeScript | Enables high-performance server rendering, excellent SEO, and type safety | — Pending |
 | Tailwind CSS + Framer Motion & GSAP | Provides robust utility-first styling combined with fluid luxury motion effects | — Pending |
+| Lenis Smooth Scroll | Delivers an ultra-sleek agency luxury scroll experience | — Pending |
 | Interactive Cost Calculator | Increases visitor engagement and qualifies lead intent upfront | — Pending |
 
 ## Evolution
@@ -73,4 +78,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-29 after initialization*
+*Last updated: 2026-07-29 after integrating 10 luxury UI enhancement requests*
