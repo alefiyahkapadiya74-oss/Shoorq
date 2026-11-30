@@ -73,6 +73,21 @@ Recent decisions affecting current work:
 
 None yet.
 
+### Quick Tasks Completed
+
+| ID | Description | Date | Status |
+|----|-------------|------|--------|
+| 261130-hkk | Switch website theme to light Warm Ivory aesthetic | 2026-11-30 | complete |
+| 261130-hra | Remove logo emblem and elevate editorial design + animations | 2026-11-30 | complete |
+| 261130-hvc | Remove CostCalculator section and update Hero CTA target | 2026-11-30 | complete |
+| 261130-i6j | Remove Management LLC text and add rich Framer Motion animations | 2026-11-30 | complete |
+| 261130-i96 | Fix dev server error and stabilize LoadingScreen | 2026-11-30 | complete |
+| 261130-ifq | Update phone number to +97142711952 and remove email contact | 2026-11-30 | complete |
+| 261130-ins | Fix client loading, hydration, and config issues | 2026-11-30 | complete |
+| 261130-it6 | Update all WhatsApp links to +97142711952 | 2026-11-30 | complete |
+| 261130-ixt | Add wrangler.jsonc and configure static export | 2026-11-30 | complete |
+| 261130-j0x | Run security audit and harden website | 2026-11-30 | complete |
+
 ### Blockers/Concerns
 
 None yet.

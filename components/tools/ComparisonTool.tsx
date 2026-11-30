@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Layers, Check, X, Shield, Globe, Building, ArrowUpRight, HelpCircle } from 'lucide-react';
 
 interface ComparisonFeature {
@@ -97,9 +98,9 @@ export default function ComparisonTool({ onSelectJurisdiction }: { onSelectJuris
   const renderBadge = (status: 'positive' | 'neutral' | 'negative', text: string) => {
     if (status === 'positive') {
       return (
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-          <div className="w-4 h-4 rounded-full bg-emerald-500/20 flex items-center justify-center">
-            <Check size={10} className="text-emerald-400" />
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+          <div className="w-4 h-4 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+            <Check size={10} className="text-emerald-700" />
           </div>
           <span>{text}</span>
         </div>
@@ -107,8 +108,8 @@ export default function ComparisonTool({ onSelectJurisdiction }: { onSelectJuris
     }
     if (status === 'neutral') {
       return (
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
-          <div className="w-4 h-4 rounded-full bg-amber-500/20 flex items-center justify-center">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-700">
+          <div className="w-4 h-4 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">
             !
           </div>
           <span>{text}</span>
@@ -183,7 +184,14 @@ export default function ComparisonTool({ onSelectJurisdiction }: { onSelectJuris
           {/* Table Body Rows */}
           <div className="divide-y divide-teal/10 min-w-[700px]">
             {COMPARISON_FEATURES.map((item, idx) => (
-              <div key={item.name} className="grid grid-cols-12 gap-4 py-4 items-center hover:bg-teal/5 transition-colors px-2 rounded-xl">
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-12 gap-4 py-4 items-center hover:bg-teal/5 transition-colors px-2 rounded-xl"
+              >
                 {/* Feature Name */}
                 <div className="col-span-3 space-y-0.5">
                   <div className="text-xs font-semibold text-charcoal flex items-center gap-1.5">
@@ -206,7 +214,7 @@ export default function ComparisonTool({ onSelectJurisdiction }: { onSelectJuris
                 <div className="col-span-3 px-2">
                   {renderBadge(item.offshoreStatus, item.offshore)}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Manrope, Plus_Jakarta_Sans, Cairo } from 'next/font/google';
 import './globals.css';
 
@@ -25,9 +25,9 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: 'SHROOQ Business Management LLC | Premium Corporate Services Dubai',
+  title: 'SHROOQ | Premier Corporate Advisory Dubai',
   description:
-    'SHROOQ Business Management LLC — Dubai\'s premier corporate advisory firm. Expert business setup, UAE company formation, Golden Visa, banking concierge, and corporate compliance services.',
+    'SHROOQ — Dubai\'s premier corporate advisory firm. Expert business setup, UAE company formation, Golden Visa, banking concierge, and corporate compliance services.',
   keywords: [
     'business setup Dubai',
     'company formation UAE',
@@ -35,30 +35,36 @@ export const metadata: Metadata = {
     'mainland company Dubai',
     'UAE Golden Visa',
     'corporate services Dubai',
-    'business management UAE',
-    'SHROOQ Business Management',
+    'SHROOQ Dubai',
   ],
-  authors: [{ name: 'SHROOQ Business Management LLC' }],
-  creator: 'SHROOQ Business Management LLC',
+  authors: [{ name: 'SHROOQ' }],
+  creator: 'SHROOQ',
   metadataBase: new URL('https://shrooq.ae'),
   openGraph: {
     type: 'website',
     locale: 'en_AE',
     url: 'https://shrooq.ae',
-    siteName: 'SHROOQ Business Management LLC',
-    title: 'SHROOQ Business Management LLC | Premium Corporate Services Dubai',
+    siteName: 'SHROOQ',
+    title: 'SHROOQ | Premier Corporate Advisory Dubai',
     description:
       'Premier corporate advisory and business setup services in Dubai, UAE. Your gateway to business excellence in the Middle East.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SHROOQ Business Management LLC',
+    title: 'SHROOQ',
     description: 'Premier corporate services and business setup in Dubai, UAE.',
   },
   robots: {
     index: true,
     follow: true,
   },
+  referrer: 'strict-origin-when-cross-origin',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#FAFAF7',
 };
 
 export default function RootLayout({
@@ -68,12 +74,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${manrope.variable} ${jakarta.variable} ${cairo.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#2F5D62" />
-      </head>
       <body className="grain">
         {children}
       </body>

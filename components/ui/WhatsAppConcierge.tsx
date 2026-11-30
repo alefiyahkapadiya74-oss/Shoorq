@@ -5,7 +5,7 @@ import { MessageCircle, X, Send, Sparkles } from 'lucide-react';
 
 export default function WhatsAppConcierge() {
   const [isOpen, setIsOpen] = useState(false);
-  const whatsappNumber = '+971501234567'; // SHROOQ official WhatsApp line
+  const whatsappNumber = '97142711952'; // SHROOQ official WhatsApp line
 
   const quickPrompts = [
     'Hello, I want to inquire about Dubai Free Zone setup.',
@@ -15,7 +15,7 @@ export default function WhatsAppConcierge() {
 
   const handleSend = (text: string) => {
     const encodedText = encodeURIComponent(text);
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

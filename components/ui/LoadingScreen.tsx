@@ -1,119 +1,91 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import ShrooqLogo from '@/components/ui/ShrooqLogo';
 
 export default function LoadingScreen({ onComplete }: { onComplete?: () => void }) {
+  const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [isHidden, setIsHidden] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
-    setIsMounted(true);
+    const start = performance.now();
+    const duration = 900;
+    let rafId: number;
+    let finished = false;
 
-    const steps = [
-      { target: 30, delay: 150 },
-      { target: 60, delay: 500 },
-      { target: 85, delay: 900 },
-      { target: 100, delay: 1200 },
-    ];
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      setProgress(100);
+      setVisible(false);
+      onCompleteRef.current?.();
+    };
 
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    const tick = (now: number) => {
+      if (finished) return;
+      const elapsed = now - start;
+      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      setProgress(pct);
+      if (elapsed < duration) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setTimeout(finish, 150);
+      }
+    };
 
-    steps.forEach(({ target, delay }) => {
-      const t = setTimeout(() => {
-        setProgress(target);
-      }, delay);
-      timers.push(t);
-    });
+    rafId = requestAnimationFrame(tick);
+    // Guaranteed fallback in case requestAnimationFrame is throttled
+    const fallbackTimer = setTimeout(finish, 1300);
 
-    const hideTimer = setTimeout(() => {
-      setIsHidden(true);
-      if (onComplete) onComplete();
-    }, 2200);
-    timers.push(hideTimer);
-
-    return () => timers.forEach(clearTimeout);
-  }, [onComplete]);
-
-  if (!isMounted) return null;
+    return () => {
+      finished = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(fallbackTimer);
+    };
+  }, []);
 
   return (
-    <div
-      className="loading-screen"
-      style={{
-        opacity: isHidden ? 0 : 1,
-        visibility: isHidden ? 'hidden' : 'visible',
-        pointerEvents: isHidden ? 'none' : 'all',
-        transition: 'opacity 0.9s ease, visibility 0.9s ease',
-      }}
-      aria-hidden={isHidden}
-    >
-      {/* Ambient glowing orbs */}
-      <div
-        className="orb orb-sage animate-pulse-glow"
-        style={{ width: 500, height: 500, top: '-8%', right: '-5%', opacity: 0.1 }}
-      />
-      <div
-        className="orb orb-rose animate-pulse-glow"
-        style={{ width: 300, height: 300, bottom: '-5%', left: '-6%', opacity: 0.07, animationDelay: '2s' }}
-      />
-
-      {/* Centred Brand Content */}
-      <div
-        className="flex flex-col items-center gap-8"
-        style={{ animation: 'logo-reveal 0.8s ease-out 0.15s both' }}
-      >
-        {/* Official SHROOQ Logo — large version */}
-        <div
-          className="p-6 rounded-3xl"
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          key="editorial-curtain"
+          initial={{ y: 0 }}
+          exit={{ y: '-100%' }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center px-6"
           style={{
-            background: 'rgba(127, 174, 154, 0.06)',
-            border: '1px solid rgba(127, 174, 154, 0.18)',
-            backdropFilter: 'blur(12px)',
+            background: 'linear-gradient(160deg, #FAFAF7 0%, #F0F2EE 100%)',
           }}
+          aria-hidden={!visible}
         >
-          <ShrooqLogo variant="light" size="xl" showAddress />
-        </div>
-
-        {/* Tagline */}
-        <p
-          className="text-xs tracking-[0.3em] uppercase text-center"
-          style={{ color: 'rgba(127, 174, 154, 0.6)' }}
-        >
-          Premier Corporate Services — Dubai, UAE
-        </p>
-
-        {/* Progress Bar */}
-        <div className="flex flex-col items-center gap-2 w-48">
-          <div className="loading-progress w-full">
-            <div
-              className="loading-progress-fill"
-              style={{ width: `${progress}%`, transition: 'width 0.4s ease' }}
-            />
-          </div>
-          <span
-            className="text-xs font-mono tabular-nums"
-            style={{ color: 'rgba(127, 174, 154, 0.45)' }}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-center gap-6"
           >
-            {progress}%
-          </span>
-        </div>
-      </div>
+            <ShrooqLogo variant="dark" size="xl" />
 
-      {/* Bottom tagline */}
-      <div
-        className="absolute bottom-8 text-center"
-        style={{
-          color: 'rgba(250, 250, 247, 0.25)',
-          fontSize: '0.65rem',
-          letterSpacing: '0.25em',
-          textTransform: 'uppercase',
-          animation: 'logo-reveal 0.8s ease-out 0.5s both',
-        }}
-      >
-        P.O. Box: 235358 | Dubai — U.A.E
-      </div>
-    </div>
+            <div className="w-48 h-[1.5px] bg-teal/15 overflow-hidden rounded-full">
+              <div
+                className="h-full bg-teal transition-all duration-75"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+
+            <p className="text-[11px] font-semibold tracking-[0.28em] uppercase text-teal/75">
+              Corporate Advisory · Dubai
+            </p>
+          </motion.div>
+
+          <div className="absolute bottom-8 text-[10px] font-mono tracking-[0.24em] uppercase text-charcoal/40">
+            P.O. Box: 235358 · Dubai, U.A.E
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

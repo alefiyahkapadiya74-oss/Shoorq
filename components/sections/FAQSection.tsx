@@ -92,17 +92,17 @@ export default function FAQSection() {
   ];
 
   return (
-    <section id="faq" className="py-24 relative overflow-hidden bg-charcoal text-ivory">
+    <section id="faq" className="py-24 relative overflow-hidden bg-ivory text-charcoal">
       <div className="container-luxury relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
           <div className="section-eyebrow justify-center">
-            <HelpCircle size={14} className="text-sage" />
+            <HelpCircle size={14} className="text-teal" />
             <span>Clarity & Guidance</span>
           </div>
-          <h2 className="text-h2 text-ivory">
+          <h2 className="text-h2 text-charcoal">
             Frequently Asked <br />
-            <span className="gradient-text-sage">Questions</span>
+            <span className="gradient-text-teal">Questions</span>
           </h2>
           <p className="text-body-lg text-muted">
             Everything you need to know about starting, structuring, and growing your business in Dubai.
@@ -113,13 +113,13 @@ export default function FAQSection() {
         <div className="max-w-4xl mx-auto mb-12 space-y-6">
           {/* Search bar */}
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-sage/60" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-teal/60" size={18} />
             <input
               type="text"
               placeholder="Search by topic (e.g. Golden Visa, corporate tax, bank account)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-charcoal-light/80 border border-sage/20 rounded-2xl py-3.5 pl-12 pr-4 text-sm text-ivory placeholder-muted focus:outline-none focus:border-sage transition-colors"
+              className="w-full bg-white border border-teal/20 rounded-2xl py-3.5 pl-12 pr-4 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-teal transition-colors shadow-sm"
             />
           </div>
 
@@ -131,8 +131,8 @@ export default function FAQSection() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                   activeCategory === cat.id
-                    ? 'bg-sage text-charcoal shadow-md'
-                    : 'bg-charcoal-light/50 text-muted border border-sage/10 hover:border-sage/30 hover:text-ivory'
+                    ? 'bg-teal text-ivory shadow-md'
+                    : 'bg-white text-charcoal/70 border border-teal/15 hover:border-teal/35 hover:text-teal'
                 }`}
               >
                 {cat.label}
@@ -144,14 +144,14 @@ export default function FAQSection() {
         {/* FAQ Accordion list */}
         <div className="max-w-4xl mx-auto space-y-4">
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-12 glass-dark rounded-2xl border border-sage/10">
+            <div className="text-center py-12 glass-light rounded-2xl border border-teal/15">
               <p className="text-muted text-sm">No matching questions found for &quot;{searchQuery}&quot;.</p>
               <button
                 onClick={() => {
                   setSearchQuery('');
                   setActiveCategory('all');
                 }}
-                className="mt-3 text-xs text-sage hover:underline"
+                className="mt-3 text-xs font-semibold text-teal hover:underline"
               >
                 Clear filters
               </button>
@@ -162,16 +162,16 @@ export default function FAQSection() {
               return (
                 <div
                   key={faq.id}
-                  className="glass-dark rounded-2xl border border-sage/15 overflow-hidden transition-all duration-300"
+                  className="glass-light rounded-2xl border border-teal/15 overflow-hidden transition-all duration-300"
                 >
                   <button
                     onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-sage/5 transition-colors"
+                    className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-sage/10 transition-colors"
                   >
-                    <span className="font-bold text-base text-ivory">{faq.question}</span>
+                    <span className="font-bold text-base text-charcoal">{faq.question}</span>
                     <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center bg-sage/10 border border-sage/20 text-sage transition-transform duration-300 ${
-                        isOpen ? 'rotate-180 bg-sage text-charcoal' : ''
+                      className={`w-8 h-8 rounded-full flex items-center justify-center bg-teal/10 border border-teal/20 text-teal transition-transform duration-300 flex-shrink-0 ${
+                        isOpen ? 'rotate-180 bg-teal text-ivory' : ''
                       }`}
                     >
                       <ChevronDown size={16} />
@@ -186,7 +186,7 @@ export default function FAQSection() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: 'easeInOut' }}
                       >
-                        <div className="px-6 pb-6 pt-2 text-sm text-muted leading-relaxed border-t border-sage/10">
+                        <div className="px-6 pb-6 pt-2 text-sm text-charcoal/75 leading-relaxed border-t border-teal/10">
                           {faq.answer}
                         </div>
                       </motion.div>
@@ -199,9 +199,9 @@ export default function FAQSection() {
         </div>
 
         {/* CTA prompt */}
-        <div className="mt-16 text-center max-w-xl mx-auto glass-dark p-8 rounded-3xl border border-sage/20 space-y-4">
-          <MessageSquare className="w-8 h-8 text-sage mx-auto" />
-          <h3 className="text-xl font-bold text-ivory">Have a specific custom requirement?</h3>
+        <div className="mt-16 text-center max-w-xl mx-auto glass-light p-8 rounded-3xl border border-teal/20 space-y-4">
+          <MessageSquare className="w-8 h-8 text-teal mx-auto" />
+          <h3 className="text-xl font-bold text-charcoal">Have a specific custom requirement?</h3>
           <p className="text-xs text-muted leading-relaxed">
             Our Dubai corporate advisors are available right now for a confidential strategy call.
           </p>

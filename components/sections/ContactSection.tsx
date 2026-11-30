@@ -25,16 +25,9 @@ const contactInfo = [
   {
     icon: Phone,
     label: 'Phone & Direct Line',
-    value: '+971 4 234 5678\n+971 4 234 5679',
+    value: '+971 4 271 1952',
     color: '#2F5D62',
-    href: 'tel:+97142345678',
-  },
-  {
-    icon: Mail,
-    label: 'Official Email Contact',
-    value: 'info@shrooq.ae\nconsult@shrooq.ae',
-    color: '#C96B7C',
-    href: 'mailto:info@shrooq.ae',
+    href: 'tel:+97142711952',
   },
   {
     icon: Clock,
@@ -88,8 +81,9 @@ export default function ContactSection() {
 
   const handleWhatsApp = () => {
     window.open(
-      'https://wa.me/971502345678?text=Hello%20SHROOQ%20Business%20Management%2C%20I%20would%20like%20to%20schedule%20a%20consultation.',
-      '_blank'
+      'https://wa.me/97142711952?text=Hello%20SHROOQ%2C%20I%20would%20like%20to%20schedule%20a%20consultation.',
+      '_blank',
+      'noopener,noreferrer'
     );
   };
 
@@ -98,13 +92,13 @@ export default function ContactSection() {
       id="contact"
       ref={sectionRef}
       className="section relative overflow-hidden"
-      style={{ background: 'var(--color-charcoal)' }}
+      style={{ background: 'linear-gradient(180deg, #F3F5F2 0%, var(--color-ivory) 100%)' }}
     >
       {/* Background radial glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(ellipse 70% 60% at 50% 100%, rgba(47,93,98,0.25) 0%, transparent 70%)`,
+          backgroundImage: `radial-gradient(ellipse 70% 60% at 50% 100%, rgba(127,174,154,0.16) 0%, transparent 70%)`,
         }}
       />
 
@@ -112,20 +106,20 @@ export default function ContactSection() {
         {/* Header with Official SHROOQ Logo */}
         <div ref={titleRef} className="reveal text-center mb-16 space-y-4">
           <div className="flex justify-center mb-4">
-            <ShrooqLogo variant="light" size="lg" />
+            <ShrooqLogo variant="dark" size="lg" />
           </div>
           <div className="section-eyebrow justify-center">
-            <Building2 size={14} className="text-sage" />
+            <Building2 size={14} className="text-teal" />
             <span>Connect With Our Dubai Advisory Office</span>
           </div>
-          <h2 className="text-h1 text-ivory">
+          <h2 className="text-h1 text-charcoal">
             Start Your Business
             <br />
             <span className="gradient-text-rose">Journey In Dubai Today</span>
           </h2>
           <p
             className="text-body-xl mx-auto"
-            style={{ color: 'rgba(250, 250, 247, 0.65)', maxWidth: '48ch' }}
+            style={{ color: 'rgba(34, 40, 49, 0.7)', maxWidth: '48ch' }}
           >
             Speak directly with a senior SHROOQ corporate advisor. Initial consultations are complimentary and completely confidential.
           </p>
@@ -143,8 +137,9 @@ export default function ContactSection() {
                     key={item.label}
                     className="rounded-2xl p-5 reveal group"
                     style={{
-                      background: 'rgba(57, 62, 70, 0.4)',
-                      border: '1px solid rgba(127, 174, 154, 0.15)',
+                      background: 'rgba(255, 255, 255, 0.9)',
+                      border: '1px solid rgba(47, 93, 98, 0.14)',
+                      boxShadow: '0 6px 24px rgba(34, 40, 49, 0.05)',
                       backdropFilter: 'blur(20px)',
                     }}
                   >
@@ -152,8 +147,8 @@ export default function ContactSection() {
                       <div
                         className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
                         style={{
-                          background: `${item.color}20`,
-                          border: `1px solid ${item.color}40`,
+                          background: `${item.color}18`,
+                          border: `1px solid ${item.color}35`,
                         }}
                       >
                         <Icon size={18} style={{ color: item.color }} />
@@ -168,12 +163,12 @@ export default function ContactSection() {
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="text-sm leading-relaxed hover:text-sage transition-colors whitespace-pre-line font-medium text-ivory/90"
+                            className="text-sm leading-relaxed hover:text-teal transition-colors whitespace-pre-line font-medium text-charcoal"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <p className="text-sm leading-relaxed whitespace-pre-line font-medium text-ivory/90">
+                          <p className="text-sm leading-relaxed whitespace-pre-line font-medium text-charcoal">
                             {item.value}
                           </p>
                         )}
@@ -195,50 +190,50 @@ export default function ContactSection() {
               }}
             >
               <MessageCircle size={20} />
-              <span>Chat Directly on WhatsApp (+971 50 234 5678)</span>
+              <span>Chat Directly on WhatsApp</span>
             </button>
 
             {/* Interactive Location Card / Map Showcase */}
             <div
               className="rounded-2xl p-5 space-y-3 relative overflow-hidden"
               style={{
-                background:
-                  'linear-gradient(145deg, rgba(34,40,49,0.8) 0%, rgba(47,93,98,0.3) 100%)',
-                border: '1px solid rgba(127, 174, 154, 0.25)',
+                background: 'rgba(255, 255, 255, 0.9)',
+                border: '1px solid rgba(47, 93, 98, 0.16)',
+                boxShadow: '0 6px 24px rgba(34, 40, 49, 0.05)',
               }}
             >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold text-ivory">
-                  <NavIcon size={16} className="text-sage" />
+                <div className="flex items-center gap-2 text-xs font-bold text-charcoal">
+                  <NavIcon size={16} className="text-teal" />
                   <span>Downtown Dubai Headquarters</span>
                 </div>
                 <a
                   href="https://maps.google.com/?q=Boulevard+Plaza+Tower+1+Downtown+Dubai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] text-sage hover:underline flex items-center gap-1 font-semibold"
+                  className="text-[11px] text-teal hover:underline flex items-center gap-1 font-semibold"
                 >
                   View Google Maps <ExternalLink size={12} />
                 </a>
               </div>
 
               {/* Styled Map Graphic Visual */}
-              <div className="relative h-[140px] rounded-xl overflow-hidden border border-sage/20 group">
+              <div className="relative h-[140px] rounded-xl overflow-hidden border border-teal/20 group">
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                   style={{
                     backgroundImage: `url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80&auto=format&fit=crop')`,
-                    filter: 'contrast(1.1) brightness(0.65)',
+                    filter: 'contrast(1.05) brightness(0.75)',
                   }}
                 />
-                <div className="absolute inset-0 bg-teal-950/40 mix-blend-multiply" />
+                <div className="absolute inset-0 bg-teal/30 mix-blend-multiply" />
 
                 {/* Map Pin Overlay */}
-                <div className="absolute inset-0 flex items-center justify-center flex-col gap-1">
-                  <div className="w-10 h-10 rounded-full bg-sage/90 text-charcoal flex items-center justify-center shadow-xl animate-bounce">
-                    <Building2 size={20} />
+                <div className="absolute inset-0 flex items-center justify-center flex-col gap-1.5">
+                  <div className="w-10 h-10 rounded-full bg-ivory text-teal flex items-center justify-center shadow-xl border border-teal/20 transition-transform duration-300 group-hover:scale-110">
+                    <Building2 size={18} />
                   </div>
-                  <span className="text-[11px] font-bold text-ivory bg-charcoal/90 px-3 py-1 rounded-full border border-sage/40 backdrop-blur-md">
+                  <span className="text-[11px] font-bold text-charcoal bg-ivory/95 px-3 py-1 rounded-full border border-teal/30 backdrop-blur-md shadow">
                     Boulevard Plaza Tower 1, Downtown Dubai
                   </span>
                 </div>
@@ -251,8 +246,9 @@ export default function ContactSection() {
             <div
               className="rounded-3xl p-8 md:p-10 h-full flex flex-col justify-between"
               style={{
-                background: 'rgba(57, 62, 70, 0.45)',
-                border: '1px solid rgba(127, 174, 154, 0.18)',
+                background: 'rgba(255, 255, 255, 0.94)',
+                border: '1px solid rgba(47, 93, 98, 0.14)',
+                boxShadow: '0 20px 50px rgba(34, 40, 49, 0.07)',
                 backdropFilter: 'blur(24px)',
               }}
             >
@@ -261,17 +257,17 @@ export default function ContactSection() {
                   <div
                     className="w-20 h-20 rounded-full flex items-center justify-center"
                     style={{
-                      background: 'rgba(127, 174, 154, 0.15)',
-                      border: '2px solid rgba(127, 174, 154, 0.4)',
+                      background: 'rgba(127, 174, 154, 0.18)',
+                      border: '2px solid rgba(47, 93, 98, 0.35)',
                     }}
                   >
-                    <CheckCircle2 size={40} style={{ color: 'var(--color-sage)' }} />
+                    <CheckCircle2 size={40} style={{ color: 'var(--color-teal)' }} />
                   </div>
                   <div>
-                    <h3 className="text-h3 text-ivory mb-3">Message Received</h3>
+                    <h3 className="text-h3 text-charcoal mb-3">Message Received</h3>
                     <p
                       className="text-body-lg"
-                      style={{ color: 'rgba(250, 250, 247, 0.7)' }}
+                      style={{ color: 'rgba(34, 40, 49, 0.72)' }}
                     >
                       Thank you for contacting SHROOQ Business Management. A senior
                       advisor will contact you within 2 business hours.
@@ -287,12 +283,12 @@ export default function ContactSection() {
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                   <div>
-                    <h3 className="text-h3 text-ivory mb-1">
+                    <h3 className="text-h3 text-charcoal mb-1">
                       Schedule a Free Consultation
                     </h3>
                     <p
                       className="text-xs"
-                      style={{ color: 'rgba(250, 250, 247, 0.55)' }}
+                      style={{ color: 'rgba(34, 40, 49, 0.62)' }}
                     >
                       Fill in your details below and our team will get back to you promptly.
                     </p>

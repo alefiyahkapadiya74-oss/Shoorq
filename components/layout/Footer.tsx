@@ -36,8 +36,9 @@ export default function Footer() {
 
   const handleWhatsApp = () => {
     window.open(
-      'https://wa.me/971501234567?text=Hello%20SHROOQ%20Business%20Management%2C%20I%20would%20like%20to%20inquire%20about%20your%20corporate%20services.',
-      '_blank'
+      'https://wa.me/97142711952?text=Hello%20SHROOQ%2C%20I%20would%20like%20to%20inquire%20about%20your%20corporate%20services.',
+      '_blank',
+      'noopener,noreferrer'
     );
   };
 
@@ -45,8 +46,8 @@ export default function Footer() {
     <footer
       id="footer"
       style={{
-        background: 'linear-gradient(180deg, #141d24 0%, #0d1519 100%)',
-        borderTop: '1px solid rgba(127, 174, 154, 0.12)',
+        background: 'linear-gradient(180deg, #F0F0E8 0%, #E7EBE7 100%)',
+        borderTop: '1px solid rgba(47, 93, 98, 0.14)',
       }}
     >
       {/* Pre-footer CTA Strip */}
@@ -54,8 +55,8 @@ export default function Footer() {
         className="py-14 relative overflow-hidden"
         style={{
           background:
-            'linear-gradient(135deg, rgba(47,93,98,0.45) 0%, rgba(34,40,49,0.6) 50%, rgba(47,93,98,0.3) 100%)',
-          borderBottom: '1px solid rgba(127, 174, 154, 0.1)',
+            'linear-gradient(135deg, rgba(127,174,154,0.18) 0%, rgba(250,250,247,0.85) 50%, rgba(47,93,98,0.12) 100%)',
+          borderBottom: '1px solid rgba(47, 93, 98, 0.12)',
         }}
       >
         {/* Subtle background ambient glow */}
@@ -63,17 +64,17 @@ export default function Footer() {
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              'radial-gradient(ellipse 60% 80% at 50% 50%, rgba(127,174,154,0.08) 0%, transparent 70%)',
+              'radial-gradient(ellipse 60% 80% at 50% 50%, rgba(127,174,154,0.14) 0%, transparent 70%)',
           }}
         />
         <div className="container-luxury relative z-10 text-center space-y-5">
           <div className="section-eyebrow justify-center">Get In Touch</div>
-          <h2 className="text-h2 text-ivory">
+          <h2 className="text-h2 text-charcoal">
             Ready to Establish Your Business
             <br />
-            <span className="gradient-text-sage">in Dubai, UAE?</span>
+            <span className="gradient-text-teal">in Dubai, UAE?</span>
           </h2>
-          <p className="text-body-lg" style={{ color: 'rgba(250, 250, 247, 0.55)' }}>
+          <p className="text-body-lg" style={{ color: 'rgba(34, 40, 49, 0.7)' }}>
             Contact SHROOQ Business Management directly via phone, email, or WhatsApp. 
             Our advisors are available to answer your corporate inquiries.
           </p>
@@ -81,11 +82,11 @@ export default function Footer() {
           {/* Direct contact actions */}
           <div className="flex flex-wrap gap-4 justify-center pt-2">
             <a
-              href="tel:+97142345678"
+              href="tel:+97142711952"
               className="btn btn-primary btn-xl magnetic-btn"
             >
               <Phone size={18} />
-              Call +971 4 234 5678
+              Call +971 4 271 1952
             </a>
             <button
               onClick={handleWhatsApp}
@@ -110,10 +111,10 @@ export default function Footer() {
 
           {/* Brand Column */}
           <div className="lg:col-span-1 flex flex-col gap-5">
-            <ShrooqLogo variant="light" size="md" showAddress />
+            <ShrooqLogo variant="dark" size="md" showAddress />
 
-            <p className="text-xs leading-relaxed" style={{ color: 'rgba(250, 250, 247, 0.48)' }}>
-              SHROOQ Business Management LLC is a licensed UAE corporate advisory firm specialising 
+            <p className="text-xs leading-relaxed" style={{ color: 'rgba(34, 40, 49, 0.68)' }}>
+              SHROOQ is a licensed UAE corporate advisory firm specialising 
               in business setup, company formation, investor visas, and regulatory compliance services in Dubai.
             </p>
 
@@ -131,17 +132,17 @@ export default function Footer() {
                   aria-label={label}
                   className="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110"
                   style={{
-                    background: 'rgba(127, 174, 154, 0.08)',
-                    border: '1px solid rgba(127, 174, 154, 0.15)',
-                    color: 'rgba(250, 250, 247, 0.5)',
+                    background: 'rgba(47, 93, 98, 0.08)',
+                    border: '1px solid rgba(47, 93, 98, 0.18)',
+                    color: 'rgba(34, 40, 49, 0.7)',
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-sage)';
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(127,174,154,0.4)';
+                    (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-teal)';
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(47,93,98,0.4)';
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(250, 250, 247, 0.5)';
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(127,174,154,0.15)';
+                    (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(34, 40, 49, 0.7)';
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(47,93,98,0.18)';
                   }}
                 >
                   <Icon size={16} />
@@ -152,7 +153,7 @@ export default function Footer() {
 
           {/* Services Links */}
           <div>
-            <h4 className="text-xs font-bold text-ivory tracking-widest uppercase mb-5">
+            <h4 className="text-xs font-bold text-charcoal tracking-widest uppercase mb-5">
               Our Services
             </h4>
             <ul className="flex flex-col gap-3">
@@ -160,12 +161,12 @@ export default function Footer() {
                 <li key={link.label}>
                   <button
                     onClick={() => scrollTo(link.href)}
-                    className="text-xs text-left transition-colors hover:text-sage flex items-center gap-1.5 group"
-                    style={{ color: 'rgba(250, 250, 247, 0.48)' }}
+                    className="text-xs text-left transition-colors hover:text-teal flex items-center gap-1.5 group"
+                    style={{ color: 'rgba(34, 40, 49, 0.72)' }}
                   >
                     <ArrowRight
                       size={12}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-sage"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-teal"
                     />
                     {link.label}
                   </button>
@@ -176,7 +177,7 @@ export default function Footer() {
 
           {/* Company + Jurisdictions */}
           <div>
-            <h4 className="text-xs font-bold text-ivory tracking-widest uppercase mb-5">
+            <h4 className="text-xs font-bold text-charcoal tracking-widest uppercase mb-5">
               Navigation
             </h4>
             <ul className="flex flex-col gap-3 mb-7">
@@ -184,12 +185,12 @@ export default function Footer() {
                 <li key={link.label}>
                   <button
                     onClick={() => scrollTo(link.href)}
-                    className="text-xs text-left transition-colors hover:text-sage flex items-center gap-1.5 group"
-                    style={{ color: 'rgba(250, 250, 247, 0.48)' }}
+                    className="text-xs text-left transition-colors hover:text-teal flex items-center gap-1.5 group"
+                    style={{ color: 'rgba(34, 40, 49, 0.72)' }}
                   >
                     <ArrowRight
                       size={12}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-sage"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-teal"
                     />
                     {link.label}
                   </button>
@@ -197,7 +198,7 @@ export default function Footer() {
               ))}
             </ul>
 
-            <h4 className="text-xs font-bold text-ivory tracking-widest uppercase mb-4">
+            <h4 className="text-xs font-bold text-charcoal tracking-widest uppercase mb-4">
               Jurisdictions
             </h4>
             <ul className="flex flex-col gap-2">
@@ -205,9 +206,9 @@ export default function Footer() {
                 <li
                   key={j}
                   className="text-xs flex items-center gap-2"
-                  style={{ color: 'rgba(250, 250, 247, 0.4)' }}
+                  style={{ color: 'rgba(34, 40, 49, 0.65)' }}
                 >
-                  <div className="w-1.5 h-1.5 rounded-full bg-sage/40 flex-shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-teal/50 flex-shrink-0" />
                   {j}
                 </li>
               ))}
@@ -216,20 +217,20 @@ export default function Footer() {
 
           {/* Authentic Contact Info */}
           <div>
-            <h4 className="text-xs font-bold text-ivory tracking-widest uppercase mb-5">
+            <h4 className="text-xs font-bold text-charcoal tracking-widest uppercase mb-5">
               Contact Us
             </h4>
             <ul className="flex flex-col gap-4">
               <li>
                 <a
-                  href="tel:+97142345678"
+                  href="tel:+97142711952"
                   className="flex items-start gap-3 group"
                 >
-                  <Phone size={15} className="text-sage mt-0.5 flex-shrink-0 group-hover:text-ivory transition-colors" />
+                  <Phone size={15} className="text-teal mt-0.5 flex-shrink-0 group-hover:text-teal-dark transition-colors" />
                   <div>
-                    <div className="text-[10px] text-sage/70 uppercase tracking-wider font-semibold mb-0.5">Phone</div>
-                    <span className="text-xs font-semibold text-ivory/70 group-hover:text-ivory transition-colors">
-                      +971 4 234 5678
+                    <div className="text-[10px] text-teal/80 uppercase tracking-wider font-semibold mb-0.5">Phone</div>
+                    <span className="text-xs font-semibold text-charcoal/85 group-hover:text-teal transition-colors">
+                      +971 4 271 1952
                     </span>
                   </div>
                 </a>
@@ -240,10 +241,10 @@ export default function Footer() {
                   onClick={handleWhatsApp}
                   className="flex items-start gap-3 group text-left w-full"
                 >
-                  <MessageCircle size={15} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+                  <MessageCircle size={15} className="text-emerald-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <div className="text-[10px] text-emerald-400/70 uppercase tracking-wider font-semibold mb-0.5">WhatsApp</div>
-                    <span className="text-xs font-semibold text-ivory/70 group-hover:text-emerald-300 transition-colors">
+                    <div className="text-[10px] text-emerald-700/80 uppercase tracking-wider font-semibold mb-0.5">WhatsApp</div>
+                    <span className="text-xs font-semibold text-charcoal/85 group-hover:text-emerald-700 transition-colors">
                       Chat Directly on WhatsApp
                     </span>
                   </div>
@@ -251,26 +252,11 @@ export default function Footer() {
               </li>
 
               <li>
-                <a
-                  href="mailto:info@shrooq.ae"
-                  className="flex items-start gap-3 group"
-                >
-                  <Mail size={15} className="text-sage mt-0.5 flex-shrink-0 group-hover:text-ivory transition-colors" />
-                  <div>
-                    <div className="text-[10px] text-sage/70 uppercase tracking-wider font-semibold mb-0.5">Email</div>
-                    <span className="text-xs font-semibold text-ivory/70 group-hover:text-ivory transition-colors">
-                      info@shrooq.ae
-                    </span>
-                  </div>
-                </a>
-              </li>
-
-              <li>
                 <div className="flex items-start gap-3">
-                  <MapPin size={15} className="text-sage mt-0.5 flex-shrink-0" />
+                  <MapPin size={15} className="text-teal mt-0.5 flex-shrink-0" />
                   <div>
-                    <div className="text-[10px] text-sage/70 uppercase tracking-wider font-semibold mb-0.5">Registered Address</div>
-                    <span className="text-xs font-semibold text-ivory/70 leading-relaxed">
+                    <div className="text-[10px] text-teal/80 uppercase tracking-wider font-semibold mb-0.5">Registered Address</div>
+                    <span className="text-xs font-semibold text-charcoal/85 leading-relaxed">
                       P.O. Box: 235358<br />Dubai — United Arab Emirates
                     </span>
                   </div>
@@ -279,10 +265,10 @@ export default function Footer() {
 
               <li>
                 <div className="flex items-start gap-3">
-                  <Globe size={15} className="text-sage mt-0.5 flex-shrink-0" />
+                  <Globe size={15} className="text-teal mt-0.5 flex-shrink-0" />
                   <div>
-                    <div className="text-[10px] text-sage/70 uppercase tracking-wider font-semibold mb-0.5">Website</div>
-                    <span className="text-xs font-semibold text-ivory/70">shrooq.ae</span>
+                    <div className="text-[10px] text-teal/80 uppercase tracking-wider font-semibold mb-0.5">Website</div>
+                    <span className="text-xs font-semibold text-charcoal/85">shrooq.ae</span>
                   </div>
                 </div>
               </li>
@@ -293,11 +279,11 @@ export default function Footer() {
               {['DED Licensed Consultant', 'DMCC Registered Agent'].map((cert) => (
                 <div
                   key={cert}
-                  className="flex items-center gap-2 text-[11px] px-3 py-1.5 rounded-full"
+                  className="flex items-center gap-2 text-[11px] px-3 py-1.5 rounded-full font-semibold"
                   style={{
-                    background: 'rgba(127, 174, 154, 0.07)',
-                    border: '1px solid rgba(127, 174, 154, 0.15)',
-                    color: 'var(--color-sage)',
+                    background: 'rgba(47, 93, 98, 0.08)',
+                    border: '1px solid rgba(47, 93, 98, 0.2)',
+                    color: 'var(--color-teal)',
                   }}
                 >
                   <ShieldCheck size={12} />
@@ -312,18 +298,18 @@ export default function Footer() {
       {/* Bottom Legal Bar */}
       <div
         className="py-5 border-t"
-        style={{ borderColor: 'rgba(127, 174, 154, 0.07)' }}
+        style={{ borderColor: 'rgba(47, 93, 98, 0.12)' }}
       >
         <div
           className="container-luxury flex flex-col md:flex-row items-center justify-between gap-3 text-[11px]"
-          style={{ color: 'rgba(250, 250, 247, 0.28)' }}
+          style={{ color: 'rgba(34, 40, 49, 0.58)' }}
         >
           <span>
-            © {new Date().getFullYear()} SHROOQ Business Management LLC. All Rights Reserved. Dubai, U.A.E.
+            © {new Date().getFullYear()} SHROOQ. All Rights Reserved. Dubai, U.A.E.
           </span>
           <div className="flex gap-5">
-            <button className="hover:text-sage transition-colors">Privacy Policy</button>
-            <button className="hover:text-sage transition-colors">Terms of Use</button>
+            <button className="hover:text-teal transition-colors">Privacy Policy</button>
+            <button className="hover:text-teal transition-colors">Terms of Use</button>
           </div>
           <span>Reg. P.O. Box 235358 | Dubai</span>
         </div>

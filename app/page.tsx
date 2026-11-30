@@ -37,8 +37,8 @@ export default function Home() {
 
       <SmoothScroll>
         <div
-          className="min-h-screen bg-charcoal text-ivory flex flex-col font-sans"
-          style={{ '--selection-bg': 'var(--color-sage)', '--selection-color': 'var(--color-charcoal)' } as React.CSSProperties}
+          className="min-h-screen bg-ivory text-charcoal flex flex-col font-sans"
+          style={{ '--selection-bg': 'var(--color-sage)', '--selection-color': 'var(--color-ivory)' } as React.CSSProperties}
         >
           {/* Sticky Glass Navigation */}
           <Navigation />

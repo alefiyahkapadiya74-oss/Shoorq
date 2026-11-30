@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Cairo:wght@200;300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -30,11 +28,11 @@
   --gradient-card: linear-gradient(135deg, rgba(127,174,154,0.08) 0%, rgba(47,93,98,0.12) 100%);
 
   /* Glassmorphism */
-  --glass-bg: rgba(250, 250, 247, 0.08);
-  --glass-bg-dark: rgba(34, 40, 49, 0.7);
-  --glass-border: rgba(127, 174, 154, 0.2);
-  --glass-border-strong: rgba(127, 174, 154, 0.4);
-  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+  --glass-bg: rgba(250, 250, 247, 0.78);
+  --glass-bg-dark: rgba(250, 250, 247, 0.92);
+  --glass-border: rgba(47, 93, 98, 0.14);
+  --glass-border-strong: rgba(47, 93, 98, 0.28);
+  --glass-shadow: 0 12px 36px rgba(34, 40, 49, 0.08);
 
   /* Typography */
   --font-heading: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -79,8 +77,8 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-charcoal);
-  color: var(--color-ivory);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -101,7 +99,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-charcoal);
+  background: var(--color-ivory-dark);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -121,7 +119,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: var(--color-ivory);
+  color: var(--color-charcoal);
 }
 
 .text-display {
@@ -187,7 +185,14 @@ h1, h2, h3, h4, h5, h6 {
    LUXURY GRADIENT TEXT
    ======================================== */
 .gradient-text-sage {
-  background: linear-gradient(135deg, #7FAE9A 0%, #A8C9BB 50%, #2F5D62 100%);
+  background: linear-gradient(135deg, #2F5D62 0%, #5A8A74 55%, #7FAE9A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-teal {
+  background: linear-gradient(135deg, #2F5D62 0%, #3D7A80 50%, #5A8A74 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -226,11 +231,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glass-dark {
-  background: rgba(34, 40, 49, 0.8);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(127, 174, 154, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(47, 93, 98, 0.14);
+  box-shadow: 0 12px 36px rgba(34, 40, 49, 0.08);
+  color: var(--color-charcoal);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(47, 93, 98, 0.14);
+  box-shadow: 0 12px 36px rgba(34, 40, 49, 0.06);
+  color: var(--color-charcoal);
 }
 
 .glass-teal {
@@ -296,27 +311,41 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--color-sage);
-  border: 1.5px solid var(--color-sage);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-teal);
+  border: 1.5px solid var(--color-teal);
 }
 
 .btn-secondary:hover {
-  background: var(--color-sage);
-  color: var(--color-charcoal);
+  background: var(--color-teal);
+  color: var(--color-ivory);
   transform: translateY(-3px);
-  box-shadow: 0 20px 40px rgba(127, 174, 154, 0.3);
+  box-shadow: 0 20px 40px rgba(47, 93, 98, 0.25);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-teal);
+  border: 1.5px solid rgba(47, 93, 98, 0.35);
+}
+
+.btn-outline:hover {
+  background: var(--color-teal);
+  color: var(--color-ivory);
+  border-color: var(--color-teal);
+  transform: translateY(-2px);
 }
 
 .btn-ghost {
   background: transparent;
-  color: var(--color-ivory);
-  border: 1.5px solid rgba(250, 250, 247, 0.3);
+  color: var(--color-charcoal);
+  border: 1.5px solid rgba(34, 40, 49, 0.22);
 }
 
 .btn-ghost:hover {
-  background: rgba(250, 250, 247, 0.1);
-  border-color: rgba(250, 250, 247, 0.6);
+  background: rgba(47, 93, 98, 0.08);
+  border-color: var(--color-teal);
+  color: var(--color-teal);
   transform: translateY(-3px);
 }
 
@@ -393,11 +422,11 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  background: rgba(127, 174, 154, 0.1);
-  border: 1px solid rgba(127, 174, 154, 0.3);
+  background: rgba(127, 174, 154, 0.14);
+  border: 1px solid rgba(47, 93, 98, 0.22);
   border-radius: 100px;
   padding: 0.4rem 1.2rem;
-  color: var(--color-sage);
+  color: var(--color-teal);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -410,7 +439,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-sage);
+  background: var(--color-teal);
   flex-shrink: 0;
 }
 
@@ -466,10 +495,12 @@ h1, h2, h3, h4, h5, h6 {
    CARD SYSTEM
    ======================================== */
 .card-luxury {
-  background: rgba(57, 62, 70, 0.4);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(127, 174, 154, 0.15);
+  border: 1px solid rgba(47, 93, 98, 0.12);
   border-radius: 1.5rem;
+  box-shadow: 0 8px 30px rgba(34, 40, 49, 0.05);
+  color: var(--color-charcoal);
   transition: all 0.5s var(--transition-smooth);
   overflow: hidden;
   position: relative;
@@ -479,16 +510,16 @@ h1, h2, h3, h4, h5, h6 {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(127, 174, 154, 0.05) 0%, transparent 100%);
+  background: linear-gradient(135deg, rgba(127, 174, 154, 0.08) 0%, transparent 100%);
   opacity: 0;
   transition: opacity 0.4s ease;
   border-radius: inherit;
 }
 
 .card-luxury:hover {
-  border-color: rgba(127, 174, 154, 0.35);
+  border-color: rgba(47, 93, 98, 0.28);
   transform: translateY(-8px);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(127, 174, 154, 0.1);
+  box-shadow: 0 25px 50px rgba(34, 40, 49, 0.1), 0 0 30px rgba(127, 174, 154, 0.12);
 }
 
 .card-luxury:hover::before {
@@ -590,6 +621,21 @@ h1, h2, h3, h4, h5, h6 {
   animation: shimmer-slide 2s ease-in-out infinite;
 }
 
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* ========================================
    REVEAL ANIMATIONS (Intersection Observer)
    ======================================== */
@@ -673,9 +719,9 @@ h1, h2, h3, h4, h5, h6 {
    ======================================== */
 .nav-link {
   font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: rgba(250, 250, 247, 0.75);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(34, 40, 49, 0.78);
   text-decoration: none;
   position: relative;
   transition: color 0.3s ease;
@@ -688,12 +734,12 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   width: 0;
   height: 1.5px;
-  background: var(--color-sage);
+  background: var(--color-teal);
   transition: width 0.3s var(--transition-smooth);
 }
 
 .nav-link:hover {
-  color: var(--color-ivory);
+  color: var(--color-teal);
 }
 
 .nav-link:hover::after {
@@ -701,7 +747,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-link.active {
-  color: var(--color-sage);
+  color: var(--color-teal);
 }
 
 .nav-link.active::after {
@@ -758,7 +804,7 @@ h1, h2, h3, h4, h5, h6 {
   position: fixed;
   inset: 0;
   z-index: var(--z-loading);
-  background: linear-gradient(135deg, #1E3D40 0%, #222831 50%, #2F5D62 100%);
+  background: linear-gradient(135deg, #FAFAF7 0%, #F0F0E8 55%, #E6EFEA 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -849,10 +895,10 @@ h1, h2, h3, h4, h5, h6 {
 .input-luxury {
   width: 100%;
   padding: 1rem 1.5rem;
-  background: rgba(57, 62, 70, 0.5);
-  border: 1px solid rgba(127, 174, 154, 0.2);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(47, 93, 98, 0.2);
   border-radius: 0.75rem;
-  color: var(--color-ivory);
+  color: var(--color-charcoal);
   font-family: var(--font-body);
   font-size: 0.95rem;
   outline: none;
@@ -860,13 +906,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .input-luxury::placeholder {
-  color: rgba(250, 250, 247, 0.35);
+  color: rgba(34, 40, 49, 0.42);
 }
 
 .input-luxury:focus {
-  border-color: var(--color-sage);
-  background: rgba(57, 62, 70, 0.7);
-  box-shadow: 0 0 0 3px rgba(127, 174, 154, 0.15);
+  border-color: var(--color-teal);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(47, 93, 98, 0.12);
 }
 
 .label-luxury {
@@ -874,7 +920,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(250, 250, 247, 0.6);
+  color: rgba(34, 40, 49, 0.72);
   margin-bottom: 0.5rem;
   display: block;
 }
@@ -984,28 +1030,28 @@ h1, h2, h3, h4, h5, h6 {
    SELECTION HIGHLIGHT
    ======================================== */
 ::selection {
-  background: rgba(127, 174, 154, 0.3);
-  color: var(--color-ivory);
+  background: rgba(127, 174, 154, 0.35);
+  color: var(--color-charcoal);
 }
 
 /* ========================================
    FOCUS STYLES
    ======================================== */
 :focus-visible {
-  outline: 2px solid var(--color-sage);
+  outline: 2px solid var(--color-teal);
   outline-offset: 3px;
 }
 
 /* ========================================
    UTILITY CLASSES
    ======================================== */
-.text-sage { color: var(--color-sage); }
-.text-teal { color: var(--color-teal-light); }
+.text-sage { color: var(--color-sage-dark); }
+.text-teal { color: var(--color-teal); }
 .text-rose { color: var(--color-rose); }
 .text-ivory { color: var(--color-ivory); }
 .text-charcoal { color: var(--color-charcoal); }
-.text-muted { color: rgba(250, 250, 247, 0.55); }
-.text-muted-strong { color: rgba(250, 250, 247, 0.75); }
+.text-muted { color: rgba(34, 40, 49, 0.65); }
+.text-muted-strong { color: rgba(34, 40, 49, 0.82); }
 
 .bg-charcoal { background-color: var(--color-charcoal); }
 .bg-charcoal-light { background-color: var(--color-charcoal-light); }
